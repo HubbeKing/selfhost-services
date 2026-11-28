@@ -10,7 +10,7 @@ spec:
     enabled: true
     config:
       reuseStorageVolume: true
-  image: docker.io/library/mariadb:11.8.9
+  image: docker.io/library/mariadb:11.8.10
   metrics:
     enabled: true
     exporter:
