@@ -21,7 +21,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: tubearchivist
-          image: docker.io/bbilly1/tubearchivist:v0.6.0
+          image: docker.io/bbilly1/tubearchivist:v0.6.1
           envFrom:
             - secretRef:
                 name: tubearchivist-envs
