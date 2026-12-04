@@ -6,6 +6,7 @@ spec:
   acme:
     server: https://acme-v02.api.letsencrypt.org/directory
     email: foo@example.com
+    profile: tlsserver
     privateKeySecretRef:
       name: letsencrypt-account-key
     solvers:
