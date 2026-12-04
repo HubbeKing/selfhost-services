@@ -4,6 +4,8 @@ metadata:
   name: the-lounge
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-issuer
+    cert-manager.io/private-key-algorithm: RSA
+    cert-manager.io/private-key-size: "4096"
     traefik.ingress.kubernetes.io/router.middlewares: traefik-https-redirect@kubernetescrd
 spec:
   ingressClassName: traefik

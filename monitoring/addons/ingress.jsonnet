@@ -6,10 +6,12 @@ local ingress(name, namespace, host, service, extraAnnotations={}) = {
     namespace: namespace,
     annotations: {
       'cert-manager.io/cluster-issuer': 'letsencrypt-issuer',
+      'cert-manager.io/private-key-algorithm': 'RSA',
+      'cert-manager.io/private-key-size': '4096',
       'traefik.ingress.kubernetes.io/router.middlewares': 'traefik-https-redirect@kubernetescrd,traefik-authelia-forwardauth@kubernetescrd',
     } + extraAnnotations,
   },
-  spec: { 
+  spec: {
     ingressClassName: 'traefik',
     tls: [{
       hosts: [ host ],
@@ -81,7 +83,7 @@ local ingress(name, namespace, host, service, extraAnnotations={}) = {
       'alertmanager-main',
       $.values.common.namespace,
       'alertmanager.hubbe.club',
-      { 
+      {
         'name': 'alertmanager-main',
         'port': { 'name': 'web' }
       }
