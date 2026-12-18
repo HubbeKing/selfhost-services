@@ -17,7 +17,7 @@ spec:
       # work around bug with ENV var parsing?
       enableServiceLinks: false
       containers:
-        - image: ghcr.io/immich-app/immich-server:v3.4.3
+        - image: ghcr.io/immich-app/immich-server:v4.0.0
           name: immich-server
           envFrom:
             - configMapRef:
@@ -43,10 +43,14 @@ spec:
           volumeMounts:
             - mountPath: /usr/src/app/upload
               name: photos
+            - mountPath: /cache
+              name: cache
       volumes:
         - name: photos
           persistentVolumeClaim:
             claimName: nfs-photos
+        - name: cache
+          emptyDir: {}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -67,7 +71,7 @@ spec:
       # work around bug with ENV var parsing?
       enableServiceLinks: false
       containers:
-        - image: ghcr.io/immich-app/immich-machine-learning:v3.4.2
+        - image: ghcr.io/immich-app/immich-machine-learning:v4.0.0
           name: immich-machine-learning
           envFrom:
             - configMapRef:
@@ -75,12 +79,6 @@ spec:
             - secretRef:
                 name: server-envs
           env:
-            # required for some reason, see https://github.com/immich-app/immich/discussions/9228
-            - name: MACHINE_LEARNING_PORT
-              value: "3003"
-            # disable telemetry for ML runtime
-            - name: ORT_DISABLE_TELEMETRY
-              value: "1"
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:

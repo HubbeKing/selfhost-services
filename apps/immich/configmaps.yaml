@@ -12,9 +12,5 @@ data:
   REDIS_HOSTNAME: dragonfly.database.svc.cluster.local
   REDIS_PORT: "6379"
   REDIS_DBINDEX: "2"
-  # URL used to connect to server container from machine-learning container
-  IMMICH_SERVER_URL: http://server.immich.svc.cluster.local:2283
   # URL used to connect to machine-learning container from server container
-  IMMICH_MACHINE_LEARNING_URL: http://machine-learning.immich.svc.cluster.local:3003
-  # load default CSP
-  IMMICH_HELMET_FILE: "true"
+  IMMICH_CONFIG_MACHINE_LEARNING_URL: http://machine-learning.immich.svc.cluster.local:3003
